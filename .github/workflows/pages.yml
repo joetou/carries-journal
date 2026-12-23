@@ -1,4 +1,4 @@
-name: Publish Carrie Reader
+name: Publish Picture Readers
 on:
   push:
     branches: [main]
@@ -18,13 +18,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack reviewed reader
+      - name: Unpack reviewed readers
         run: |
           mkdir -p _site
           unzip -q reader.zip -d _site
           test -f _site/index.html
-          test -f _site/audio/30.mp3
-          test -f _site/assets/sheet-3.png
+          test -f _site/carrie/audio/26.mp3
+          test -f _site/harbin/audio/18.mp3
+          test -f _site/nature/audio/20.mp3
+          test -f _site/carrie/assets/sheet-3.png
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
